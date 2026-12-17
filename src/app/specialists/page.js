@@ -59,6 +59,9 @@ export default async function SpecialistsPage({ searchParams }) {
               <p className="text-teal-600">{doctor.department}</p>
               <p className="mt-2 text-sm text-slate-500">📍 {doctor.city} · ⭐ {doctor.rating}</p>
               <p className="mt-1 font-semibold">Fee: ৳{doctor.fee}</p>
+              <Link href={`/book/${doctor._id}`} className="mt-4 block rounded-lg bg-teal-600 py-2 text-center text-white">
+  Book Appointment
+</Link>
             </div>
           ))}
         </div>
