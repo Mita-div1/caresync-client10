@@ -37,7 +37,7 @@ export default function LoginPage() {
 
   return (
     <section className="mx-auto max-w-md px-4 py-12">
-      <Toaster position="top-center" />
+      
       <h1 className="text-center text-3xl font-bold">Login</h1>
 
       <form onSubmit={handleSubmit} className="mt-8 space-y-4">
