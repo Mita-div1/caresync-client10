@@ -4,6 +4,7 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import Earnings from "@/components/Earnings";
+import PatientQueue from "@/components/PatientQueue";
 
 const API = process.env.NEXT_PUBLIC_API_URL;
 const empty = { date: "", startTime: "", endTime: "", fee: "", mode: "Online" };
@@ -101,6 +102,7 @@ export default function OperatorDashboard() {
           </div>
         ))}
       </div>
+            <PatientQueue />
     </section>
   );
 }
