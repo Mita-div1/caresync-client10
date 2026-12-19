@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
-## Getting Started
 
-First, run the development server:
+# CareSync: Telehealth and Specialist Care Booking Platform
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+CareSync connects patients with verified medical specialists. Patients search doctors, book consultation slots and get AI health guidance. Doctors manage schedules and patients. Admins verify doctors and watch platform activity.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Live Links
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+- Live site: https://caresync-client10.vercel.app
+- Server API: https://caresync-server10.onrender.com
+- Client repository: https://github.com/Mita-div1/caresync-client10
+- Server repository: https://github.com/Mita-div1/caresync-server10
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The server runs on a free plan, so the first request after some idle time can take up to a minute.
 
-## Learn More
+## Test Accounts
 
-To learn more about Next.js, take a look at the following resources:
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@caresync.test | Doctor123 |
+| Doctor (Operator) | doctor@caresync.test | Doctor123 |
+| Patient | patient@caresync.test | Patient123 |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Key Features
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Role based access for Patient, Doctor and Admin with JWT login
+- Home page with hero search, featured specialists, departments, how it works and testimonials
+- Find Specialists page with search, department, fee and city filters, sorting and pagination
+- Appointment booking with double booking prevention
+- Patient dashboard: appointments, cancel, rating, prescriptions and payment history
+- Doctor dashboard: slot management, patient queue, prescriptions, notes download and earnings analytics
+- Admin dashboard: doctor approval, suspension, roles, platform overview and transaction audit
+- AI Health Assistant that suggests a department and available doctors
+- Profile page, About page and Contact page with support tickets
+- Toast notifications instead of browser alerts
 
-## Deploy on Vercel
+## Tech Stack
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Next.js (App Router), Tailwind CSS, Motion, React Hot Toast, Express.js, MongoDB Atlas, JWT, Google Gemini API.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Run Locally
+
+1. Clone this repository and install packages:
+
+   ```
+   npm install
+   ```
+
+2. Create a `.env.local` file in the project root:
+
+   ```
+   NEXT_PUBLIC_API_URL=http://localhost:5000
+   ```
+
+3. Start the server from the server repository first, then run:
+
+   ```
+   npm run dev
+   ```
+
+4. Open http://localhost:3000
+
+## Health Disclaimer
+
+CareSync and its AI assistant do not replace professional medical advice. In an emergency, go to the nearest hospital.
+
+
+
+
