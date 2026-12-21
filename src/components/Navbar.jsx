@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import toast, { Toaster } from "react-hot-toast";
+import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { href: "/", label: "Home" },
@@ -50,6 +51,7 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
+                    <ThemeToggle />
 
           {user ? (
             <details className="relative">
