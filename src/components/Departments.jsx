@@ -1,16 +1,28 @@
-
 import Link from "next/link";
 
-const departments = [
-  { name: "Cardiology", icon: "❤️", text: "Heart and blood pressure care" },
-  { name: "Neurology", icon: "🧠", text: "Brain, nerve and headache care" },
-  { name: "Pediatrics", icon: "🧒", text: "Health care for children" },
-  { name: "Dermatology", icon: "🧴", text: "Skin, hair and nail care" },
-  { name: "Orthopedics", icon: "🦴", text: "Bone and joint care" },
-  { name: "General Medicine", icon: "🩺", text: "Fever and everyday health issues" },
+const fallback = [
+  { _id: "1", name: "Cardiology", icon: "❤️", text: "Heart and blood pressure care" },
+  { _id: "2", name: "Neurology", icon: "🧠", text: "Brain, nerve and headache care" },
+  { _id: "3", name: "Pediatrics", icon: "🧒", text: "Health care for children" },
+  { _id: "4", name: "Dermatology", icon: "🧴", text: "Skin, hair and nail care" },
+  { _id: "5", name: "Orthopedics", icon: "🦴", text: "Bone and joint care" },
+  { _id: "6", name: "General Medicine", icon: "🩺", text: "Fever and everyday health issues" },
 ];
 
-export default function Departments() {
+async function getDepartments() {
+  try {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/departments`, { cache: "no-store" });
+    if (!res.ok) return fallback;
+    const data = await res.json();
+    return data.length ? data : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+export default async function Departments() {
+  const departments = await getDepartments();
+
   return (
     <section className="mx-auto max-w-7xl px-4 py-14">
       <h2 className="text-center text-3xl font-bold">Browse by Department</h2>
@@ -21,7 +33,7 @@ export default function Departments() {
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {departments.map((dept) => (
           <Link
-            key={dept.name}
+            key={dept._id}
             href={`/specialists?department=${encodeURIComponent(dept.name)}`}
             className="h-full rounded-xl border border-slate-200 p-6 transition hover:-translate-y-1 hover:border-teal-500 hover:shadow-lg"
           >
