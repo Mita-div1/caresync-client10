@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
+import DepartmentManager from "@/components/DepartmentManager";
 
 const API = process.env.NEXT_PUBLIC_API_URL;
 
@@ -125,6 +126,7 @@ export default function AdminDashboard() {
           </div>
         ))}
       </div>
+            <DepartmentManager />
 
       <h2 className="mt-10 text-2xl font-semibold">Transaction Audit</h2>
       <div className="mt-4 space-y-2">
