@@ -1,10 +1,17 @@
 
 import Link from "next/link";
 
-const departments = ["Cardiology", "Neurology", "Pediatrics", "Dermatology", "Orthopedics", "General Medicine"];
+
 
 export default async function SpecialistsPage({ searchParams }) {
   const params = await searchParams;
+
+    let departments = [];
+  try {
+    const deptRes = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/departments`, { cache: "no-store" });
+    if (deptRes.ok) departments = (await deptRes.json()).map((d) => d.name);
+  } catch {}
+
   const query = new URLSearchParams();
   const department = params.department || params.specialty || "";
 
