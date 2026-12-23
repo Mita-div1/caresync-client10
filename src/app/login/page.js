@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
+import GoogleButton from "@/components/GoogleButton";
 
 const field = "w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-800";
 
@@ -47,6 +48,7 @@ export default function LoginPage() {
           {loading ? "Please wait..." : "Login"}
         </button>
       </form>
+            <GoogleButton />
 
       <p className="mt-4 text-center text-sm">
         New here? <Link href="/register" className="text-teal-600">Create an account</Link>
